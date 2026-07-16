@@ -1,0 +1,238 @@
+/* ==========================================================================
+   진주만 공습 ~ 미드웨이 해전 아카이브 — 공통 스타일 (리파인 v2)
+   밀리터리 다크테마: 짙은 남색 + 카키 + 황동, 절제된 격자는 지도 패널에만
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Serif+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+:root {
+  --bg-deep: #0A131D;
+  --bg-panel: #101F2C;
+  --bg-panel-2: #152838;
+  --khaki: #B6AF83;
+  --khaki-dim: #4A4B37;
+  --brass: #CBA135;
+  --brass-dim: rgba(203, 161, 53, 0.35);
+  --alert: #9C3B33;
+  --ink: #ECE7D8;
+  --ink-dim: #8996A3;
+  --line: #1D3040;
+  --line-soft: #182636;
+  --shadow-lift: 0 24px 48px -24px rgba(0,0,0,0.65);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(ellipse 900px 500px at 50% -8%, rgba(203,161,53,0.06), transparent 65%),
+    radial-gradient(ellipse 700px 500px at 100% 110%, rgba(182,175,131,0.045), transparent 55%),
+    var(--bg-deep);
+  background-attachment: fixed;
+  color: var(--ink);
+  font-family: 'Noto Serif KR', serif;
+  line-height: 1.8;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; }
+
+/* ---------- 상단 바 ---------- */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 6vw;
+  border-bottom: 1px solid var(--line);
+  background: rgba(9, 18, 27, 0.72);
+  backdrop-filter: blur(8px);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.topbar .brand {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12.5px;
+  letter-spacing: 0.16em;
+  color: var(--khaki);
+  text-decoration: none;
+  text-transform: uppercase;
+}
+.topbar .brand b { color: var(--brass); font-weight: 500; }
+.topbar nav a {
+  position: relative;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  color: var(--ink-dim);
+  text-decoration: none;
+  margin-left: 26px;
+  padding-bottom: 3px;
+  transition: color 0.25s ease;
+}
+.topbar nav a::after {
+  content: '';
+  position: absolute; left: 0; right: 100%; bottom: 0;
+  height: 1px; background: var(--brass);
+  transition: right 0.25s ease;
+}
+.topbar nav a:hover, .topbar nav a:focus-visible { color: var(--brass); }
+.topbar nav a:hover::after, .topbar nav a:focus-visible::after { right: 0; }
+
+a:focus-visible, button:focus-visible {
+  outline: 2px solid var(--brass);
+  outline-offset: 3px;
+  border-radius: 1px;
+}
+
+/* ---------- 스탬프 라벨 ---------- */
+.stamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--brass);
+  border: 1px solid var(--brass-dim);
+  padding: 5px 12px 5px 10px;
+  border-radius: 1px;
+  position: relative;
+}
+.stamp::before {
+  content: '';
+  width: 5px; height: 5px;
+  background: var(--brass);
+  border-radius: 50%;
+  box-shadow: 0 0 6px 1px var(--brass-dim);
+}
+
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 6vw; }
+
+/* ---------- 하위 문서 페이지 공통 ---------- */
+.doc { max-width: 720px; margin: 0 auto; padding: 68px 6vw 110px; }
+
+.doc h1 {
+  font-family: 'Black Han Sans', sans-serif;
+  font-weight: 400;
+  font-size: clamp(30px, 4.6vw, 44px);
+  letter-spacing: 0.01em;
+  color: var(--ink);
+  margin: 14px 0 6px;
+}
+
+.doc .meta {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  color: var(--ink-dim);
+  letter-spacing: 0.08em;
+  margin-bottom: 46px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--line);
+}
+
+.doc p { color: var(--ink); font-size: 16.5px; }
+
+.doc h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  font-family: 'Noto Serif KR', serif;
+  font-weight: 700;
+  font-size: 20px;
+  color: var(--ink);
+  letter-spacing: 0.01em;
+  margin: 50px 0 14px;
+  padding-left: 16px;
+  border-left: 2px solid var(--brass);
+}
+.doc h2 .idx {
+  font-family: 'IBM Plex Mono', monospace;
+  font-weight: 400;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  color: var(--brass);
+}
+
+.placeholder-box {
+  margin-top: 40px;
+  padding: 48px 40px;
+  border: 1px dashed var(--khaki-dim);
+  border-radius: 1px;
+  text-align: center;
+  color: var(--ink-dim);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12.5px;
+  letter-spacing: 0.06em;
+  background: rgba(255,255,255,0.01);
+}
+
+.back-link, .next-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  transition: color 0.2s ease, gap 0.2s ease;
+}
+.back-link {
+  margin-top: 52px;
+  color: var(--khaki);
+  border-bottom: 1px solid var(--khaki-dim);
+  padding-bottom: 2px;
+}
+.back-link:hover, .back-link:focus-visible { color: var(--brass); border-color: var(--brass); gap: 10px; }
+
+.next-link {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 44px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+  color: var(--brass);
+}
+.next-link:hover, .next-link:focus-visible { gap: 10px; text-decoration: none; }
+
+/* ---------- 출처 ---------- */
+.sources { margin-top: 8px; padding-top: 24px; }
+.sources h3 {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11.5px;
+  letter-spacing: 0.14em;
+  color: var(--ink-dim);
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+.sources ol { padding-left: 18px; margin: 0; }
+.sources li { font-size: 13px; color: var(--ink-dim); margin-bottom: 9px; }
+.sources a { color: var(--khaki); text-decoration: none; word-break: break-all; }
+.sources a:hover, .sources a:focus-visible { color: var(--brass); }
+
+footer {
+  border-top: 1px solid var(--line);
+  padding: 34px 6vw 56px;
+  text-align: center;
+}
+footer p {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  color: var(--ink-dim);
+  letter-spacing: 0.04em;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+@media (max-width: 640px) {
+  .topbar { padding: 16px 5vw; }
+  .topbar nav a { margin-left: 15px; }
+  .doc { padding: 52px 6vw 80px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}

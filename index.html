@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>진주만에서 미드웨이까지 | 태평양 전쟁 아카이브</title>
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .hero { padding: 76px 6vw 20px; text-align: center; position: relative; }
+
+  .hero .stamp { margin-bottom: 26px; }
+
+  .hero h1 {
+    font-family: 'Black Han Sans', sans-serif;
+    font-weight: 400;
+    font-size: clamp(40px, 7.4vw, 72px);
+    line-height: 1.14;
+    margin: 0 0 16px;
+    color: var(--ink);
+    letter-spacing: 0.01em;
+  }
+  .hero h1 span { color: var(--brass); }
+
+  .hero .sub {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13.5px;
+    letter-spacing: 0.12em;
+    color: var(--khaki);
+    margin-bottom: 28px;
+  }
+  .hero .lead {
+    max-width: 600px;
+    margin: 0 auto;
+    color: var(--ink-dim);
+    font-size: 15.5px;
+    line-height: 1.85;
+  }
+
+  /* ---- 파일 상태 스트립 ---- */
+  .status-strip {
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    margin: 38px auto 0;
+    max-width: 640px;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .status-strip div {
+    flex: 1;
+    padding: 13px 8px;
+    text-align: center;
+    font-family: 'IBM Plex Mono', monospace;
+    border-right: 1px solid var(--line);
+  }
+  .status-strip div:last-child { border-right: none; }
+  .status-strip .v { display: block; font-size: 15px; color: var(--brass); letter-spacing: 0.02em; margin-bottom: 3px; }
+  .status-strip .l { font-size: 9.5px; color: var(--ink-dim); letter-spacing: 0.14em; text-transform: uppercase; }
+
+  /* ---- 작전 지도 (시그니처 요소) ---- */
+  .op-map {
+    max-width: 920px;
+    margin: 52px auto 8px;
+    position: relative;
+    padding: 30px 4vw 6px;
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    background:
+      linear-gradient(var(--line-soft) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line-soft) 1px, transparent 1px),
+      linear-gradient(180deg, rgba(21,40,56,0.55), rgba(10,19,29,0.15));
+    background-size: 42px 42px, 42px 42px, 100% 100%;
+    box-shadow: var(--shadow-lift);
+  }
+  /* 조준 모서리 브래킷 */
+  .op-map::before, .op-map::after,
+  .op-map .bracket-tr, .op-map .bracket-br {
+    content: '';
+    position: absolute;
+    width: 18px; height: 18px;
+    border-color: var(--brass-dim);
+    border-style: solid;
+  }
+  .op-map::before { top: -1px; left: -1px; border-width: 1.5px 0 0 1.5px; }
+  .op-map .bracket-tr { top: -1px; right: -1px; border-width: 1.5px 1.5px 0 0; }
+  .op-map::after { bottom: -1px; left: -1px; border-width: 0 0 1.5px 1.5px; }
+  .op-map .bracket-br { bottom: -1px; right: -1px; border-width: 0 1.5px 1.5px 0; }
+
+  .op-map svg { width: 100%; height: auto; display: block; }
+  .op-map .cap {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: var(--ink-dim);
+    text-transform: uppercase;
+    padding: 12px 4px 20px;
+    text-align: right;
+  }
+
+  .node-dot { fill: var(--brass); }
+  .node-pulse {
+    fill: none; stroke: var(--brass); stroke-width: 1.2; opacity: 0.65;
+    transform-origin: center;
+    animation: pulse 2.8s ease-out infinite;
+  }
+  .node-pulse.d2 { animation-delay: .6s; }
+  .node-pulse.d3 { animation-delay: 1.2s; }
+  .node-pulse.d4 { animation-delay: 1.8s; }
+  @keyframes pulse { 0% { r: 5; opacity: .8; } 100% { r: 22; opacity: 0; } }
+
+  .route {
+    fill: none; stroke: var(--khaki); stroke-width: 1.4; stroke-dasharray: 4 5;
+    stroke-dashoffset: 900;
+    animation: draw 2.6s cubic-bezier(.4,.1,.2,1) forwards;
+    animation-delay: 0.2s;
+  }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+
+  .node-label { font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; fill: var(--ink-dim); letter-spacing: 0.02em; }
+  .node-label.main { fill: var(--ink); font-size: 11.5px; }
+  .compass { opacity: 0.55; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .node-pulse { animation: none; opacity: 0.22; }
+    .route { animation: none; stroke-dashoffset: 0; }
+  }
+
+  /* ---- 챕터 카드 ---- */
+  .chapters { padding: 64px 6vw 110px; max-width: 1080px; margin: 0 auto; }
+  .chapters .section-label {
+    display: flex; align-items: baseline; justify-content: space-between;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11.5px; letter-spacing: 0.16em; color: var(--ink-dim);
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 16px; margin-bottom: 2px;
+  }
+  .chapters .section-label b { color: var(--khaki); font-weight: 400; }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    margin-top: 1px;
+  }
+  .card {
+    position: relative;
+    background: var(--bg-panel);
+    padding: 38px 32px 32px;
+    text-decoration: none;
+    color: var(--ink);
+    display: flex;
+    flex-direction: column;
+    min-height: 208px;
+    transition: background 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  .card.in-view { opacity: 1; transform: translateY(0); }
+  .card::before {
+    content: '';
+    position: absolute; top: 0; left: 0;
+    width: 0; height: 2px;
+    background: var(--brass);
+    transition: width 0.35s ease;
+  }
+  .card:hover, .card:focus-visible {
+    background: var(--bg-panel-2);
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lift);
+    z-index: 2;
+  }
+  .card:hover::before, .card:focus-visible::before { width: 100%; }
+
+  .card .num {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11.5px; color: var(--brass); letter-spacing: 0.12em;
+    margin-bottom: 16px;
+  }
+  .card h2 {
+    font-family: 'Black Han Sans', sans-serif;
+    font-weight: 400; font-size: 23px;
+    margin: 0 0 11px; letter-spacing: 0.01em;
+  }
+  .card p { color: var(--ink-dim); font-size: 14px; margin: 0; flex-grow: 1; line-height: 1.7; }
+  .card .go {
+    margin-top: 20px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11.5px; color: var(--khaki); letter-spacing: 0.06em;
+    display: inline-flex; align-items: center; gap: 5px;
+    transition: gap 0.25s ease, color 0.25s ease;
+  }
+  .card:hover .go, .card:focus-visible .go { color: var(--brass); gap: 10px; }
+
+  @media (max-width: 720px) {
+    .grid { grid-template-columns: 1fr; }
+    .status-strip { flex-wrap: wrap; }
+    .status-strip div { flex: 1 1 50%; border-bottom: 1px solid var(--line); }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <a href="index.html" class="brand">PACIFIC ARCHIVE / <b>1941–1942</b></a>
+  <nav>
+    <a href="background/index.html">배경</a>
+    <a href="development/index.html">전개</a>
+    <a href="midway/index.html">미드웨이</a>
+    <a href="aftermath/index.html">영향</a>
+  </nav>
+</div>
+
+<section class="hero">
+  <span class="stamp">작전기록 · OP-FILE 001</span>
+  <h1>진주만에서<br><span>미드웨이</span>까지</h1>
+  <p class="sub">1941. 12. 7 &nbsp;—&nbsp; 1942. 6. 7 · 태평양 전쟁의 6개월</p>
+  <p class="lead">
+    기습으로 시작된 전쟁은 여섯 달 만에 미드웨이 인근 바다에서 방향을 틀었다.
+    이 아카이브는 진주만 공습의 배경부터 미드웨이 해전과 그 이후까지,
+    태평양 전쟁의 전환점이 된 순간들을 기록한다.
+  </p>
+
+  <div class="status-strip">
+    <div><span class="v">6개월</span><span class="l">기간</span></div>
+    <div><span class="v">4</span><span class="l">챕터</span></div>
+    <div><span class="v">1941.12.7</span><span class="l">개전</span></div>
+    <div><span class="v">1942.6.7</span><span class="l">전환점</span></div>
+  </div>
+
+  <div class="op-map">
+    <span class="bracket-tr"></span><span class="bracket-br"></span>
+    <svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="진주만에서 미드웨이까지 태평양 작전 경로 개념도">
+      <!-- 컴퍼스 로즈 -->
+      <g class="compass" transform="translate(838,44)" stroke="#7C8B9A" stroke-width="1" fill="none">
+        <circle r="20"/>
+        <line x1="0" y1="-20" x2="0" y2="20"/>
+        <line x1="-20" y1="0" x2="20" y2="0"/>
+        <path d="M0,-20 L4,-9 L0,-13 L-4,-9 Z" fill="#B6AF83" stroke="none"/>
+        <text x="0" y="-25" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#8996A3">N</text>
+      </g>
+
+      <!-- 경로: 진주만 -> 산호해 -> 도쿄(둘리틀) -> 미드웨이 -->
+      <path class="route" d="M 110 160 Q 300 240 470 210 Q 560 125 640 95 Q 690 155 760 155" pathLength="900"/>
+
+      <circle class="node-dot" cx="110" cy="160" r="5"/>
+      <circle class="node-pulse" cx="110" cy="160" r="5"/>
+      <text class="node-label main" x="122" y="150">진주만 · 1941.12.7</text>
+
+      <circle class="node-dot" cx="470" cy="210" r="4"/>
+      <circle class="node-pulse d2" cx="470" cy="210" r="4"/>
+      <text class="node-label" x="482" y="206">산호해 해전 · 1942.5</text>
+
+      <circle class="node-dot" cx="640" cy="95" r="4"/>
+      <circle class="node-pulse d3" cx="640" cy="95" r="4"/>
+      <text class="node-label" x="652" y="91">둘리틀 특공대 · 1942.4</text>
+
+      <circle class="node-dot" cx="760" cy="155" r="5"/>
+      <circle class="node-pulse d4" cx="760" cy="155" r="5"/>
+      <text class="node-label main" x="700" y="181">미드웨이 · 1942.6.4–7</text>
+    </svg>
+    <div class="cap">개념도 · 실제 항해 경로/축척과 다름</div>
+  </div>
+</section>
+
+<section class="chapters">
+  <div class="section-label"><span>작전 기록 목록</span><b>4개 챕터</b></div>
+  <div class="grid" id="cardGrid">
+
+    <a class="card" href="background/index.html">
+      <span class="num">01 · BACKGROUND</span>
+      <h2>배경 : 충돌의 서막</h2>
+      <p>왜 일본은 진주만을 공격했는가. 자원 봉쇄, 확장 정책, 협상의 결렬까지 — 개전에 이르는 미·일 관계의 악화 과정.</p>
+      <span class="go">자세히 보기 →</span>
+    </a>
+
+    <a class="card" href="development/index.html">
+      <span class="num">02 · DEVELOPMENT</span>
+      <h2>전개 : 기습에서 반격까지</h2>
+      <p>진주만 공습 당일부터 미국의 참전, 둘리틀 특공대, 산호해 해전까지 — 미드웨이 이전 6개월의 전황.</p>
+      <span class="go">자세히 보기 →</span>
+    </a>
+
+    <a class="card" href="midway/index.html">
+      <span class="num">03 · MIDWAY</span>
+      <h2>결전 : 미드웨이 해전</h2>
+      <p>1942년 6월 4일부터 7일까지, 태평양의 균형을 뒤집은 나흘간의 항공모함 전투.</p>
+      <span class="go">자세히 보기 →</span>
+    </a>
+
+    <a class="card" href="aftermath/index.html">
+      <span class="num">04 · AFTERMATH</span>
+      <h2>여파 : 그 후의 태평양</h2>
+      <p>미드웨이 이후 전쟁의 흐름은 어떻게 바뀌었는가 — 전략적 의의와 이어지는 전투들.</p>
+      <span class="go">자세히 보기 →</span>
+    </a>
+
+  </div>
+</section>
+
+<footer>
+  <p>본 아카이브는 교육 목적의 정리 자료입니다. 각 하위 페이지 하단에 참고 출처를 표기합니다.</p>
+</footer>
+
+<script>
+  var cards = document.querySelectorAll('.card');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(entries) {
+      entries.forEach(function(e) {
+        if (e.isIntersecting) { e.target.classList.add('in-view'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.15 });
+    cards.forEach(function(c) { io.observe(c); });
+  } else {
+    cards.forEach(function(c) { c.classList.add('in-view'); });
+  }
+</script>
+
+</body>
+</html>
